@@ -41,7 +41,19 @@ The configuration details below were read directly from the files in this reposi
   - Staged changes (`git diff --staged`) and unstaged changes (`git diff`).
   - Branch changes compared with a base branch, normally `main` (`git diff <base>...HEAD` and `git log <base>..HEAD --oneline`).
   - Dependency manifests and lockfiles (`package.json` and `package-lock.json` when present), to find unnecessary dependency additions, removals or version changes.
-- These new steps only read from Git, so the command's read-only safety rules still hold. The updated command text has been edited, but this file does not claim it has been re-run since the edit.
+- These new steps only read from Git, so the command's read-only safety rules still hold. The updated command was later re-run and checked; see the subsection below.
+
+### Mentor correction: updated command verification
+
+I ran the updated `/review-api` command after the Git-diff and dependency-manifest instructions were added. Observed results:
+
+- It reported a clean working tree: no staged, unstaged or untracked changes.
+- It compared the feature branch against `main` and identified two commits ahead: `041ee1d` and `0c414d6`.
+- It identified five changed files in the branch.
+- It reported that `package.json` and `package-lock.json` were unchanged against `main`, so there were no dependency changes.
+- It completed its normal API review, including findings, missing tests, documentation gaps and recommendations.
+- It made no file changes.
+- It did not run `npm test` or `npm run lint` during this review, and it accurately reported that distinction.
 
 ## 4. Hook
 
@@ -83,5 +95,5 @@ The task completed without modifying the repository.
 - The hook was verified using a deliberate lint error (see section 4).
 - No secrets were added. The Fetch server config in `.mcp.json` has an empty `env`.
 - Mentor correction 1 (skill): the `create-api-route` description was revised, and automatic activation was observed once without naming the skill (`Skill(create-api-route)` and `Loaded skill` were displayed). See section 2.
-- Mentor correction 2 (command): `/review-api` was updated to inspect Git status, staged and unstaged diffs, branch changes against a base branch, and dependency manifests and lockfiles. The edit was checked by reading the file and its Git diff; the command was not re-run afterwards. See section 3.
+- Mentor correction 2 (command): `/review-api` was updated to inspect Git status, staged and unstaged diffs, branch changes against a base branch, and dependency manifests and lockfiles. The edit was first checked by reading the file and its Git diff, and the updated command was then run and verified (see the verification subsection in section 3).
 - The final verification run completed successfully: `npm test` passed with 5 tests, 5 passed and 0 failed.
