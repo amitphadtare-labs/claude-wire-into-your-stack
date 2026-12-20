@@ -4,11 +4,16 @@ Review the Express API implementation in this repository for consistency, correc
 
 ## Review process
 
-1. Inspect CLAUDE.md and the relevant existing route files.
-2. Inspect the related data-store functions in db/store.js.
-3. Inspect the relevant tests and docs/api.md.
-4. Compare the implementation against the conventions used by the existing users API.
-5. Check that:
+1. Inspect the current Git status and the relevant Git diffs to identify the complete change set:
+   - Run `git status` to see staged, unstaged, and untracked files.
+   - Run `git diff --staged` for staged changes and `git diff` for unstaged changes.
+   - Run `git diff <base>...HEAD` (and `git log <base>..HEAD --oneline`) for branch changes compared with the appropriate base branch, normally `main`. If the base branch is unclear, say which one you chose and why.
+2. Inspect the dependency manifests and lockfiles, including `package.json` and `package-lock.json` when present. Use the diffs from step 1 to identify unnecessary dependency additions, removals, or version changes.
+3. Inspect CLAUDE.md and the relevant existing route files.
+4. Inspect the related data-store functions in db/store.js.
+5. Inspect the relevant tests and docs/api.md.
+6. Compare the implementation against the conventions used by the existing users API.
+7. Check that:
    - CommonJS and express.Router() are used consistently.
    - Routes are mounted correctly in server.js.
    - Data access stays in db/store.js.

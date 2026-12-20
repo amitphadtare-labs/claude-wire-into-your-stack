@@ -22,15 +22,26 @@ The configuration details below were read directly from the files in this reposi
   - Validate inline: `400` for bad input, `404` for a missing record, `201` for created, and errors as `{ "error": "message" }`.
   - Tests in `tests/<resource>.test.js` using `node:test` and Supertest, covering success, `400` and `404`.
   - Update `docs/api.md`, run `npm test` and `npm run lint`, and keep the change small (no dependency changes).
-- Testing: the skill was **explicitly invoked** and tested. It was not shown to activate spontaneously on its own, and this file does not claim that it does.
+- Initial testing: the skill was **explicitly invoked** and tested. At that point it had not been shown to activate on its own.
+- Mentor correction (description revised and automatic activation tested):
+  - I revised the `description` in `.claude/skills/create-api-route/SKILL.md` so it matches requests to create, build, implement, add, or modify an Express API endpoint or resource in this repository.
+  - I then tested automatic activation with this request, without naming the skill: "I need to implement a new Express API resource for Products. Before making any changes, inspect the relevant project conventions and give me the exact implementation plan, including the files you would change. Do not edit, create, or delete any files. Wait for my approval."
+  - Observed result: Claude Code displayed `Skill(create-api-route)` and `Loaded skill`, and stated that it loaded the project skill for an Express resource task.
+  - This confirms automatic activation for this test. It was a single test with one request, so it does not show that the skill activates for every possible wording.
 
 ## 3. Custom command: `/review-api`
 
 - Location: `.claude/commands/review-api.md`.
-- Process (read-only): read `CLAUDE.md` and the route files, then `db/store.js`, the tests and `docs/api.md`. Compare against the existing users API conventions (router usage, mounting, data access, validation and status codes, error format, test coverage, docs accuracy, no unrelated changes).
+- Process (read-only): first inspect the Git change set, then read `CLAUDE.md` and the route files, then `db/store.js`, the tests and `docs/api.md`. Compare against the existing users API conventions (router usage, mounting, data access, validation and status codes, error format, test coverage, docs accuracy, no unrelated changes).
 - Output is organised as: Findings by severity (Critical/High/Medium/Low), Missing tests, Documentation gaps, Recommended fixes.
 - Safety rules in the file: no editing, creating, deleting, staging or committing; no automatic fixes; do not claim tests pass unless they were run.
-- The command was tested.
+- The original command was tested before the mentor corrections.
+- Mentor correction (Git and dependency inspection): `.claude/commands/review-api.md` now explicitly inspects:
+  - `git status`, so staged, unstaged and untracked files are all seen.
+  - Staged changes (`git diff --staged`) and unstaged changes (`git diff`).
+  - Branch changes compared with a base branch, normally `main` (`git diff <base>...HEAD` and `git log <base>..HEAD --oneline`).
+  - Dependency manifests and lockfiles (`package.json` and `package-lock.json` when present), to find unnecessary dependency additions, removals or version changes.
+- These new steps only read from Git, so the command's read-only safety rules still hold. The updated command text has been edited, but this file does not claim it has been re-run since the edit.
 
 ## 4. Hook
 
@@ -71,4 +82,6 @@ The task completed without modifying the repository.
 - `git diff --check` completed without errors. I re-ran it while writing this file and it exited 0.
 - The hook was verified using a deliberate lint error (see section 4).
 - No secrets were added. The Fetch server config in `.mcp.json` has an empty `env`.
-- `npm test` is not claimed here. It was not verified for this file.
+- Mentor correction 1 (skill): the `create-api-route` description was revised, and automatic activation was observed once without naming the skill (`Skill(create-api-route)` and `Loaded skill` were displayed). See section 2.
+- Mentor correction 2 (command): `/review-api` was updated to inspect Git status, staged and unstaged diffs, branch changes against a base branch, and dependency manifests and lockfiles. The edit was checked by reading the file and its Git diff; the command was not re-run afterwards. See section 3.
+- The final verification run completed successfully: `npm test` passed with 5 tests, 5 passed and 0 failed.

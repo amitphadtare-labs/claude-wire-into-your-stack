@@ -1,6 +1,6 @@
 ---
 name: create-api-route
-description: Use when creating a new Express API resource, adding a new route file, or adding or extending endpoint handlers in an existing API resource. Do not use for unrelated JavaScript tasks, general code reviews, or changes outside API routing.
+description: Use when the user asks to create, build, implement, add, or modify an Express API endpoint or resource in this repository. This includes creating a route file, adding HTTP handlers, registering routes in server.js, or extending an existing API resource. Do not use for general JavaScript tasks, code reviews, or unrelated changes.
 ---
 
 # Create or extend an API route
